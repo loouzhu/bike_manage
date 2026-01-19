@@ -1,7 +1,7 @@
 import React from 'react';
 import type { FormProps } from 'antd';
+import { useNavigate } from 'react-router-dom';
 import { Button, Checkbox, Form, Input, message } from 'antd';
-
 
 type FieldType = {
   username?: string;
@@ -11,10 +11,12 @@ type FieldType = {
 
 
 export default function Login() {
-    const [messageApi, contextHolder] = message.useMessage();
+  const navigate = useNavigate();
+  const [messageApi, contextHolder] = message.useMessage();
 
   const onFinish: FormProps<FieldType>['onFinish'] = (values) => {
     messageApi.success('登录成功！');
+    navigate('/user/my-bike');
   };
 
   const onFinishFailed: FormProps<FieldType>['onFinishFailed'] = (errorInfo) => {
