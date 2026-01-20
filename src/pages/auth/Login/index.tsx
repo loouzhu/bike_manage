@@ -19,7 +19,7 @@ export default function Login() {
   }
   
   const onFinish: FormProps<FieldType>['onFinish'] = (values) => {
-    navigate('/user/my-bike');
+    navigate('/user/my-bicycles');
     message.success('登录成功！');
   };
 

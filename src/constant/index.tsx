@@ -1,26 +1,37 @@
 import React from 'react'
-import { ReactComponent as MyBike } from '@/assets/svg/bike.svg'
-import { ReactComponent as RideRecord } from '@/assets/svg/record.svg'
-import {ReactComponent as StartRide} from '@/assets/svg/road.svg'
-import TabOptionsType  from '@/type/user'
+import {TabOptionsType} from '@/type/user'
 
-export const TabOptions: TabOptionsType[]  = [
+// 阿里巴巴图标库SVG Icon组件
+const AliIcon = ({ name, size = 24 }: { name: string; size?: number }) => (
+  <svg
+    className="icon"
+    style={{
+      width: size,
+      height: size,
+    }}
+    aria-hidden="true"
+  >
+    <use xlinkHref={`#${name}`} />
+  </svg>
+)
+
+export const TabOptions: TabOptionsType[] = [
   {
     id: 0,
-    icon: <MyBike width={24} height={24}/>,
+    icon: <AliIcon name="icon-bike" size={24} />,
     name: '我的自行车',
-    key:'my-bikes',
+    key: 'my-bicycles',
   },
   {
     id: 1,
-    icon: <RideRecord width={24} height={24}/>,
+    icon: <AliIcon name="icon-application-record" size={24} />,
     name: '骑行记录',
-    key:'ride-records',
+    key: 'ride-record',
   },
   {
     id: 2,
-    icon: <StartRide width={24} height={24}/>,
+    icon: <AliIcon name="icon-road" size={24} />,
     name: '开始骑行',
-    key:'start-ride',
+    key: 'ride-start',
   }
 ]

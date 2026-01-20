@@ -1,11 +1,39 @@
-.userDashboard{
+.userDashboard {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   height: 100vh;
   padding: 14px 16px 0 16px;
 
-  .tabBar{
+  .tabBar {
     border-top: 0.1px solid #a8a8a8;
+
+    :global {
+      // 选中状态
+      .adm-tab-bar-item-active {
+        color: #1890ff !important;
+
+        .adm-tab-bar-item-icon {
+          color: #1890ff !important;
+        }
+
+        svg {
+          fill: #1890ff !important;
+        }
+      }
+
+      // 未选中状态
+      .adm-tab-bar-item {
+        color: #8a8a8a !important;
+
+        .adm-tab-bar-item-icon {
+          color: #8a8a8a !important;
+        }
+
+        svg {
+          fill: #8a8a8a !important;
+        }
+      }
+    }
   }
 }

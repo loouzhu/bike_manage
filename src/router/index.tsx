@@ -37,8 +37,8 @@ const router = createBrowserRouter([
     element: lazyElement(() => import('@/pages/user')),
     children:[
       {
-        path:'my-bike',
-        element: lazyElement(() => import('@/pages/user/myBike')),
+        path:'my-bicycles',
+        element: lazyElement(() => import('@/pages/user/myBicycles')),
       },
       {
         path:'ride-record',
@@ -47,6 +47,10 @@ const router = createBrowserRouter([
       {
         path:'ride-start',
         element: lazyElement(() => import('@/pages/user/rideStart')),
+      },
+      {
+        index: true,
+        element: <Navigate to="my-bicycles" replace />
       }
     ]
   },
