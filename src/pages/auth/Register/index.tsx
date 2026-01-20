@@ -1,7 +1,8 @@
 import React from 'react';
 import type { FormProps } from 'antd';
 import { useNavigate } from 'react-router-dom';
-import { Button, Checkbox, Form, Input, message } from 'antd';
+import './index.less'
+import { Button, Form, Input, message } from 'antd';
 
 type FieldType = {
   username?: string;
@@ -11,11 +12,14 @@ type FieldType = {
 };
 
 export default function Register() {
-  const [messageApi, contextHolder] = message.useMessage();
   const navigate = useNavigate();
 
+  const handleGoLogin = ()=>{
+    navigate('@/auth/login')
+  }
+
   const onFinish: FormProps<FieldType>['onFinish'] = (values) => {
-    messageApi.success('注册成功！');
+    message.success('注册成功！');
     navigate('/auth/login');
   };
 
@@ -24,7 +28,8 @@ export default function Register() {
   };
 
   return (
-    <div>
+    <div className='register'>
+      <div className='title'>注册账号</div>
       <Form
       name="basic"
       initialValues={{ remember: true }}
@@ -56,34 +61,12 @@ export default function Register() {
         <Input.Password placeholder='请再次输入密码'/>
         </Form.Item>
 
-        <Form.Item label={null}>
-        <div 
-          style={{ 
-            display: 'flex', 
-            justifyContent: 'space-between', 
-            alignItems: 'center',
-            width: '100%',
-            textAlign:'center' 
-          }}
-        >
-          {contextHolder}
-          <Button type="primary" htmlType="submit">
+        <Form.Item label={null} style={{marginBottom:0}}>
+          <Button type="primary" htmlType="submit" className='loginBtn'>
             注册
           </Button>
-          <Form.Item<FieldType> 
-            name="remember" 
-            valuePropName="checked" 
-            label={null}
-            style={{ 
-              marginBottom: 0,
-              display: 'flex',
-              alignItems: 'center'
-            }}
-          >
-            <Checkbox>记住我</Checkbox>
-          </Form.Item>
-        </div>
         </Form.Item>
+        <div className='goLogin' onClick={handleGoLogin}>已有账号？前往登录{'>'}</div>
       </Form>
     </div>
   );

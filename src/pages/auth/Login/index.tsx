@@ -1,7 +1,8 @@
 import React from 'react';
 import type { FormProps } from 'antd';
 import { useNavigate } from 'react-router-dom';
-import { Button, Checkbox, Form, Input, message } from 'antd';
+import './index.less'
+import { Button, Form, Input, message } from 'antd';
 
 type FieldType = {
   username?: string;
@@ -12,18 +13,22 @@ type FieldType = {
 
 export default function Login() {
   const navigate = useNavigate();
-  const [messageApi, contextHolder] = message.useMessage();
 
+  const handleGoRegister = () => {
+    navigate('/auth/register')
+  }
+  
   const onFinish: FormProps<FieldType>['onFinish'] = (values) => {
-    messageApi.success('登录成功！');
     navigate('/user/my-bike');
+    message.success('登录成功！');
   };
 
   const onFinishFailed: FormProps<FieldType>['onFinishFailed'] = (errorInfo) => {
     console.log('Failed:', errorInfo);
   };
   return (
-    <div>
+    <div className='login'>
+      <div className='title'>登陆账号</div>
       <Form
         name="basic"
         initialValues={{ remember: true }}
@@ -47,35 +52,13 @@ export default function Login() {
           <Input.Password placeholder='请输入密码'/>
         </Form.Item>
 
-        <Form.Item label={null}>
-          <div 
-            style={{ 
-              display: 'flex', 
-              justifyContent: 'space-between', 
-              alignItems: 'center',
-              width: '100%',
-              textAlign:'center' 
-            }}
-          >
-            {contextHolder}
-            <Button type="primary" htmlType="submit">
+        <Form.Item label={null} style={{marginBottom: 0}}>
+          <Button type="primary" htmlType="submit" className='loginBtn'>
               登录
-            </Button>
-            <Form.Item<FieldType> 
-              name="remember" 
-              valuePropName="checked" 
-              label={null}
-              style={{ 
-                marginBottom: 0,
-                display: 'flex',
-                alignItems: 'center'
-              }}
-            >
-              <Checkbox>记住我</Checkbox>
-            </Form.Item>
-          </div>
+          </Button>
         </Form.Item>
       </Form>
+      <div className='goRegister' onClick={handleGoRegister}>没有账号？前往注册{'>'}</div>
     </div>
   );
 }
